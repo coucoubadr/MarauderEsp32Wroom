@@ -14,6 +14,10 @@ https://www.online-utility.org/image/convert/to/XBM
 
 #include <stdio.h>
 
+#ifdef HAS_OLED_SSD1306
+  #include <Wire.h>
+#endif
+
 #ifdef HAS_GPS
   #include "GpsInterface.h"
 #endif
@@ -46,6 +50,11 @@ https://www.online-utility.org/image/convert/to/XBM
 #ifdef HAS_SCREEN
   #include "Display.h"
   #include "MenuFunctions.h"
+#endif
+
+#ifdef HAS_OLED_SSD1306
+  #include "OledDisplay.h"
+  #include "OledMenu.h"
 #endif
 
 #ifdef HAS_BUTTONS
@@ -287,6 +296,14 @@ void setup()
 
   Serial.println("ESP-IDF version is: " + String(esp_get_idf_version()));
 
+  #ifdef HAS_OLED_SSD1306
+    Wire.begin(OLED_I2C_SDA, OLED_I2C_SCL);
+    Serial.println("SSD1306 I2C initialized on SDA=" + String(OLED_I2C_SDA) + " SCL=" + String(OLED_I2C_SCL));
+
+    // Initialize OLED menu system
+    oled_menu_obj.init();
+  #endif
+
   #ifdef HAS_PSRAM
     if (!psramInit()) {
       Serial.println(F("PSRAM not available"));
@@ -465,6 +482,12 @@ void loop()
       menu_function_obj.main(currentTime);
     #endif
   }
+
+  // Update OLED menu system
+  #ifdef HAS_OLED_SSD1306
+    oled_menu_obj.update(currentTime);
+  #endif
+
   #ifdef HAS_FLIPPER_LED
     flipper_led.main();
   #elif defined(XIAO_ESP32_S3)

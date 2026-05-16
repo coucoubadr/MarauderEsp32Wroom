@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="flash_download_tool_3.9.5">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/FlashFiles/flash_download_tool_3.9.5.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

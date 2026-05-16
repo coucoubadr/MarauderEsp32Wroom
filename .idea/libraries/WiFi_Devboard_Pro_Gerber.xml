@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="WiFi-Devboard-Pro-Gerber">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/PCBs/FlipperZero/WiFi-Devboard-Pro/Manufacturing/WiFi-Devboard-Pro-Gerber.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

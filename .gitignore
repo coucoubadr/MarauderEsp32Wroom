@@ -3,3 +3,10 @@
 .vscode/c_cpp_properties.json
 .vscode/settings.json
 esp32_marauder/.vscode/settings.json
+
+.tools/
+.arduino15/
+.arduino-cache/
+.arduino-build/
+.arduino-cli.yaml
+

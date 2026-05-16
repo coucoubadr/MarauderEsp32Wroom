@@ -24,5 +24,8 @@ Download the [latest release](https://github.com/justcallmekoko/ESP32Marauder/re
 
 Check out the project [wiki](https://github.com/justcallmekoko/ESP32Marauder/wiki) for a full overview of the ESP32 Marauder
 
+### Local Build/Upload (Windows)
+For workspace-based compile and upload using `arduino-cli`, see [`docs/BUILD_UPLOAD_FR.md`](docs/BUILD_UPLOAD_FR.md).
+
 # For Sale Now
 You can buy the ESP32 Marauder using [this link](https://www.justcallmekokollc.com)

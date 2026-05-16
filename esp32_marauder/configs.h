@@ -35,7 +35,36 @@
   //#define MARAUDER_V8
   //#define MARAUDER_MINI_V3
   //#define DUAL_MINI_C5
+  //#define ESP32_WROOM32_OLED_SSD1306
   //// END BOARD TARGETS
+
+  #if defined(ESP32_WROOM32_OLED_SSD1306) && !defined(GENERIC_ESP32)
+    #define GENERIC_ESP32
+  #endif
+
+  #ifdef ESP32_WROOM32_OLED_SSD1306
+    #define HAS_OLED_SSD1306
+    #define OLED_I2C_SDA 21
+    #define OLED_I2C_SCL 22
+    #define OLED_WIDTH 128
+    #define OLED_HEIGHT 64
+
+    // Joystick support - configure pins here
+    // Set to -1 to disable a direction
+    #define HAS_BUTTONS
+    #define HAS_JOYSTICK
+
+    // Default joystick pins for ESP32 DevKit V1
+    // Modify these to match your wiring
+    #define JOYSTICK_UP_PIN    32   // Joystick UP
+    #define JOYSTICK_DOWN_PIN  33   // Joystick DOWN
+    #define JOYSTICK_LEFT_PIN  25   // Joystick LEFT
+    #define JOYSTICK_RIGHT_PIN 26   // Joystick RIGHT
+    #define JOYSTICK_SEL_PIN   27   // Joystick CENTER/SELECT
+
+    // Pull-up configuration (true = INPUT_PULLUP, false = INPUT_PULLDOWN)
+    #define JOYSTICK_ACTIVE_LOW true  // true if buttons connect to GND when pressed
+  #endif
 
   #define JSON_SETTING_SIZE 2048
 
@@ -106,6 +135,8 @@
     #define HARDWARE_NAME "Marauder Mini v3"
   #elif defined(DUAL_MINI_C5)
     #define HARDWARE_NAME "Dual Mini C5"
+  #elif defined(ESP32_WROOM32_OLED_SSD1306)
+    #define HARDWARE_NAME "ESP32 DevKit V1 WROOM32 + SSD1306 OLED"
   #else
     #define HARDWARE_NAME "ESP32"
   #endif
